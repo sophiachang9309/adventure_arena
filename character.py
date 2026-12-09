@@ -7,14 +7,14 @@ class Character:
         self.potions = potions
 
     def show_info(self):
-        print(f"{self.name} | {self.role} | Health {self.health} | Attack {self.attack_power} | Potions {self.potions}")
+        print(f" {self.name.title()} | {self.role.title()} | Health {self.health} | Attack {self.attack_power} | Potions {self.potions}")
 
     def attack(self, target):
         if target.health == 0 or self.health == 0:
             if target.health == 0:
-                print(f"The attack cannot happen because the target has no more health to deal damage to.")
+                print(f"The attack cannot happen because the target has no more health.")
             elif self.health == 0: 
-                print(f"The attack cannot happen because the attacker has no more health to deal damage to.")
+                print(f"The attack cannot happen because the attacker has no more health.")
         else:
             target.health -= self.attack_power
             if target.health < 0:
@@ -42,25 +42,45 @@ class Character:
         if self.health == 0:
             print(f"{self.name} is knocked out and must rest before training.")
         else:
-            if self.power + 5 > 50:
-                self.power = 50
+            if self.attack_power + 5 > 50:
+                self.attack_power = 50
             else:
-                self.power += 5
+                self.attack_power += 5
+            print(f"{self.name} has trained and now has {self.attack_power} attack power.")
 
     def rest(self):
         if self.health + 30 > 100:
             self.health = 100
         else:
             self.health += 30
+        print(f"{self.name} has rested and now has {self.health} health.")
 
     def change_name(self, new_name):
-        pass
+        if new_name.strip() == "":
+            print("Name cannot be empty.")
+        else:
+            self.name = new_name
+        print(f"{self.name.title()} is the new name of the character.")
 
-    def change_rage(self,new_role):
-        pass
+    def change_role(self, new_role):
+        if new_role.strip().lower() == "warrior" or new_role.strip().lower() == "mage" or new_role.strip().lower() == "archer":
+            self.role = new_role
+        else:
+            print("Error")
+        print(f"{self.name.title()} is now a {self.role.title()}.")
+
 
     def change_attack_power(self, new_power):
-        pass
+        if isinstance(new_power, int):
+            if 1 <= int(self.attack_power) <= 50:
+                self.attack_power = int(new_power)
+                print(f"{self.name.title()} now has {self.attack_power} attack power.")
+            else:
+                print("Error: Attack power must be between 1 and 50.")
+        else:
+            print("Error: Attack power must be a whole number")
+
+
     
 
 
