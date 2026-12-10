@@ -5,6 +5,7 @@ ember = Character("Ember", "mage", 25, 100, 2)
 ash = Character("Ash", "archer", 15, 100, 2)
 
 characters = [nova, ember, ash]
+roles = ["warrior","mage","archer"]
 
 # nova.attack(ember)
 # ember.use_potion()
@@ -21,44 +22,121 @@ characters = [nova, ember, ash]
 # nova.change_role(input("What role would you like to change to?:"))
 # nova.show_info()
 
-print("ADVENTURE ARENA")
-print()
-print("1. View all characters")
-print("2. Attack another character")
-print("3. Use a potion")
-print("4. Train a character")
-print("5. Rest a character")
-print("6. Edit a character's profile")
-print("7. Exit")
+control = False
 
-#asks user for choice from menu
-choice = (input("Enter your choice: ")).strip()
-valid_choices = ["1","2","3","4","5","6","7"]
+while control == False:
+    print("ADVENTURE ARENA")
+    print()
+    print("1. View all characters")
+    print("2. Attack another character")
+    print("3. Use a potion")
+    print("4. Train a character")
+    print("5. Rest a character")
+    print("6. Edit a character's profile")
+    print("7. Exit")
 
-#functions if the choice is not a valid answer
-while choice not in valid_choices:
-    print("Error")
-    choice = input("Enter your choice: ").strip()
+    #asks user for choice from menu
+    choice = (input("Enter your choice: ")).strip()
+    valid_choices = ["1","2","3","4","5","6","7"]
 
-int(choice)
+    #functions if the choice is not a valid answer
+    while choice not in valid_choices:
+        print("Error")
+        choice = input("Enter your choice: ").strip()
 
-while choice != 7:
-    if choice == 1:
+    if choice == "1":
+        for i in range(0,len(characters)):
+            characters[i].show_info()
+            
+    elif choice == "2":
         pass
 
-    elif choice == 2:
+    elif choice == "3":
         pass
 
-    elif choice == 3:
+    elif choice == "4":
         pass
 
-    elif choice == 4:
+    elif choice == "5":
         pass
 
-    elif choice == 5:
-        pass
+    elif choice == "6":
+        #problem with printing the name of each character bcs its gettin:
+        #  1. <Character.Character object at 0x1009e6ac0>
+        # 2. <Character.Character object at 0x1009e6a90>
+        # 3. <Character.Character object at 0x1009e6a00>
+        print("Possible profiles to edit:")
+        for i in range(0,len(characters)):
+            print(f"{i+1}. {characters[i]}")
+        character = (input("Choose a character to edit the profile of(not a number):")).strip().lower()
 
-    elif choice == 6:
-        pass
+        while character not in characters:
+            print("Error")
+            character = (input("Choose a character(not a number):")).strip().lower()
 
+        #control variable
+        c = False
+        while c == False:
+            print("EDIT CHARACTER PROFILE")
+            print("1. Change name")
+            print("2. Change role")
+            print("3. Change attack power")
+            print("4. Return to main menu")
+            ans = (input("What would you like to do?(choose a number):")).strip()
+
+            v = ["1", "2", "3", "4"]
+
+            while ans not in v:
+                print("Error")
+                print("EDIT CHARACTER PROFILE")
+                print("1. Change name")
+                print("2. Change role")
+                print("3. Change attack power")
+                print("4. Return to main menu")
+                ans = (input("What would you like to do?(choose a number):")).strip()
+
+            if ans == "1":
+                new_name = (input("What would you like to change your character's name to?:")).strip()
+                character.change_name(new_name)
+
+            elif ans == "2":
+                for i in range(0,len(roles)):
+                    print(f"{i+1}. {roles[i]}")
+                new_role = (input("What would you like to change your role to?(not a number):")).strip()
+                while new_role not in roles:
+                    print("Error")
+                    new_role = (input("What would you like to change your role to?(not a number):")).strip()
+                character.change_role(new_role)
+
+            elif ans == "3":
+                new_power = (input("What would you like to change your attack power to?(minimum power: 1, maximum power: 50):")).strip().lower()
+                while new_power.isdigit() == False:
+                    print("Error")
+                    new_power = (input("What would you like to change your attack power to?(minimum power: 1, maximum power: 50):")).strip().lower()
+                new_power = int(new_power)
+                character.attack_power_change(new_power)
+
+            elif ans == "4":
+                c = True
+
+
+
+    elif choice == "7":
+        control = True
+
+
+
+
+
+#Reflection questinos
+# 1. What is the name of your class? Which three variables refer to objects created from it?
+    #The name of my class is Character. The three variables that refer to objects created from it are ...
+# 2. In nova.attack(ember), which object is self and which object is target?
+    #In nova.attack(ember), nova is self and ember is target.
+# 3. Why does Ash’s health stay the same when Nova attacks Ember?
+    #Ash's health stays the same when Nova attacks Ember because the attack made by Nova is not directed towards Ash.
+# 4. What happens if a character with 10 health takes 25 damage?
+    #If a character with 10 health takes 25 damage, ...
+# 5. After nova.change_name("Blaze"), why does the menu display Blaze even though the variable is still called nova?
+    #After nova.change_name("Blaze"), the menu displays Blaze even though the variable is still called nova because ...
 
