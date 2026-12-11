@@ -49,25 +49,51 @@ while control == False:
             characters[i].show_info()
             
     elif choice == "2":
-        pass
+        for num, char in enumerate(characters, start = 1):
+            print(f"{num}. {char.name}")
+        
+        attacker = (input("Who do you want to choose to be the attacker?(write only the name):")).strip().lower()
+        while attacker not in characters.name:
+            print("Error: you must choose a character from the list")
+            for num, char in enumerate(characters, start = 1):
+                print(f"{num}. {char.name}")
+            attacker = (input("Who do you want to choose to be the attacker?(write only the name):")).strip().lower()
+
+        target = (input("Who do you want to attack?(write only the name):")).strip().lower()
+        while target not in characters:
+            print("Error: you must choose a character from the list")
+            for num, char in enumerate(characters, start = 1):
+                print(f"{num}. {char.name}")
+
+
+        while target == attacker:
+            print("Error")
+            print("You can't attack yourself")
+            target = input("Who do you want to attack?:")
+        attacker.attack(target)
 
     elif choice == "3":
-        pass
+        for num, char in enumerate(characters, start = 1):
+            print(f"{num}. {char.name}")
+        character = input("Who do you want to apply a potion to?:")
+        character.use_potion()
 
     elif choice == "4":
-        pass
+        for num, char in enumerate(characters, start = 1):
+            print(f"{num}. {char.name}")
+        character = input("Who do you want to apply a potion to?:")
+        character.train()        
 
     elif choice == "5":
-        pass
+        for num, char in enumerate(characters, start = 1):
+            print(f"{num}. {char.name}")
+        character = input("Who do you want to apply a potion to?:")
+        character.rest()        
 
     elif choice == "6":
-        #problem with printing the name of each character bcs its gettin:
-        #  1. <Character.Character object at 0x1009e6ac0>
-        # 2. <Character.Character object at 0x1009e6a90>
-        # 3. <Character.Character object at 0x1009e6a00>
         print("Possible profiles to edit:")
-        for i in range(0,len(characters)):
-            print(f"{i+1}. {characters[i]}")
+        for num, char in enumerate(characters, start = 1):
+            print(f"{num}. {char.name}")
         character = (input("Choose a character to edit the profile of(not a number):")).strip().lower()
 
         while character not in characters:
