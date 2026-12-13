@@ -90,7 +90,7 @@ while control == False:
 
             #processes if the choice is a valid one
             else:
-                #initiates the attack method
+                #initiates the attack method and 1 is subtracted because the number doesn't match the actual index that it's supposed to correspond to
                 characters[int(attacker) - 1].attack(characters[int(target) - 1])
 
     #option 3 from the addventure menu, a character uses a potion
@@ -196,7 +196,7 @@ while control == False:
                 #checks whether the choice from the menu is a valid one
                 if new_role not in roles:
                     #error message
-                    print("Error")
+                    print("Error: Invalid role choice")
                 #processes if the choice is a valid one
                 else:
                     #intitializes the change_role method
@@ -211,7 +211,7 @@ while control == False:
                 #checks whether the choice from the menu is a valid one
                 if new_power.isdigit() == False:
                     #error message
-                    print("Error")
+                    print("Error: Invalid attack power choice")
                 #processes if the choice is a valid one
                 else:
                     #initializes the change_attack_power method
