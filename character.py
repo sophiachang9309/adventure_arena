@@ -1,30 +1,34 @@
 class Character:
     #initializes the needed variables that will be used on the main file
-    def __init__(self, name, role, attack_power, health, potions):
+    def __init__(self, name, role, attack_power):
         self.name = name
         self.role = role
         self.attack_power = attack_power
-        self.health = health
-        self.potions = potions
+        self.health = 100
+        self.potions = 2
 
     #Method provides the role, health, attack power, amount of potions and the name of the character, which is basically like a short paragraph
     def show_info(self):
-        print(f" {self.name.title()} | {self.role.title()} | Health {self.health} | Attack {self.attack_power} | Potions {self.potions}")
+        print(f" {self.name.title()} | {self.role.title()} | Health {self.health}/100 | Attack {self.attack_power} | Potions {self.potions}")
 
     #This method attributes the attack to the target, so the target object will actually decrease in health
     def attack(self, target):
         if target.health == 0 or self.health == 0:
             if target.health == 0:
-                print(f"The attack cannot happen because the target has no more health.")
+                print(f"The target is already knocked out.")
             elif self.health == 0: 
-                print(f"The attack cannot happen because the attacker has no more health.")
+                print(f"The attacker is already knocked out.")
         else:
             target.health -= self.attack_power
+
             if target.health < 0:
                 target.health = 0
-            elif target.health == 0:
+
+            if target.health == 0:
                 print("The target was knocked out.")
-        print(f"Attacker Name: {self.name} | Target Name: {target.name} | Target Health: {target.health}")
+
+            print(f"{self.name} attacks {target.name} for {self.attack_power} damage.")
+            print(f"{target.name} has {target.health} /100 health remaining.")
 
     #This method applies one potion to a character, if they aren't knocked out yet, so it will take away one potion from their inventory of potions
     def use_potion(self):
@@ -66,13 +70,13 @@ class Character:
         if new_name.strip() == "":
             print("Name cannot be empty.")
         else:
-            self.name = new_name
+            self.name = new_name.strip()
         print(f"{self.name.title()} is the new name of the character.")
 
     #This method allows for the player to change the role of a chosen character
     def change_role(self, new_role):
         if new_role.strip().lower() == "warrior" or new_role.strip().lower() == "mage" or new_role.strip().lower() == "archer":
-            self.role = new_role
+            self.role = new_role.strip().lower()
         else:
             print("Error")
         print(f"{self.name.title()} is now a {self.role.title()}.")
@@ -80,7 +84,7 @@ class Character:
     #This method allows the player to change the attack power of a chosen character
     def change_attack_power(self, new_power):
         if isinstance(new_power, int):
-            if 1 <= int(self.attack_power) <= 50:
+            if 1 <= new_power <= 50:
                 self.attack_power = int(new_power)
                 print(f"{self.name.title()} now has {self.attack_power} attack power.")
             else:
